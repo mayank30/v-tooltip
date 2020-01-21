@@ -1,17 +1,17 @@
 {
   "name": "v-tooltip",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Easy tooltips with Vue 2.x",
   "author": "Guillaume Chau <guillaume.b.chau@gmail.com>",
   "scripts": {
-    "build": "NODE_ENV=production npm run build:browser && npm run build:es && npm run build:umd",
+    "build": "node init && NODE_ENV=production npm run build:browser && npm run build:es && npm run build:umd",
     "test": "npm run test:unit",
-    "build:browser": "rollup --config build/rollup.config.browser.js",
-    "build:es": "rollup --config build/rollup.config.es.js",
-    "build:umd": "rollup --config build/rollup.config.umd.js",
+    "build:browser": "node init && rollup --config build/rollup.config.browser.js",
+    "build:es": "node init && rollup --config build/rollup.config.es.js",
+    "build:umd": "node init && rollup --config build/rollup.config.umd.js",
     "demo:build": "vue-cli-service build",
     "demo:serve": "vue-cli-service serve",
-    "dev": "cross-env NODE_ENV=development rollup --config build/rollup.config.es.js --watch",
+    "dev": "node init && cross-env NODE_ENV=development rollup --config build/rollup.config.es.js --watch",
     "prepublishOnly": "npm run test && npm run build",
     "test:unit": "vue-cli-service test:unit"
   },
@@ -81,7 +81,7 @@
     "vue",
     "tooltip"
   ],
-  "license": "MIT",
+  "license": "ISC",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Akryum/vue-tooltip.git"
